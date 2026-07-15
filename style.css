@@ -1,0 +1,1312 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#0B132B;
+    color:#fff;
+}
+
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.container{
+    display:flex;
+    width:200%;
+    height:100vh;
+    transition:.7s ease;
+}
+
+
+/* dipakai JS */
+
+.container.showPlayer{
+    transform:translateX(-50%);
+}
+
+
+/* ===========================
+   PAGE
+=========================== */
+
+.page{
+    width:50%;
+    height:100%;
+    overflow:hidden;
+    position:relative;
+}
+
+
+/* ===========================
+   PLAYLIST
+=========================== */
+
+.playlistPage{
+
+    display:flex;
+
+    flex-direction:column;
+
+    background:
+
+    linear-gradient(
+
+    180deg,
+
+    #14213D,
+
+    #0B132B
+
+    );
+
+}
+
+
+/* ===========================
+   HEADER
+=========================== */
+
+.playlistHeader{
+
+    padding:35px;
+
+    display:flex;
+
+    gap:25px;
+
+    align-items:center;
+
+}
+
+
+.coverWrapper{
+
+    position:relative;
+
+}
+
+
+.playlistCover{
+
+    width:180px;
+
+    height:180px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    box-shadow:
+
+    0 20px 50px rgba(0,0,0,.5);
+
+}
+
+
+.coverShadow{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:20px;
+
+    box-shadow:
+
+    0 0 60px
+
+    rgba(72,202,228,.35);
+
+}
+
+
+.playlistInfo{
+
+    flex:1;
+
+}
+
+
+.smallTitle{
+
+    color:#48CAE4;
+
+    letter-spacing:3px;
+
+    font-size:13px;
+
+}
+
+
+.playlistInfo h1{
+
+    margin-top:10px;
+
+    font-size:45px;
+
+    font-weight:700;
+
+}
+
+
+.quote{
+
+    margin-top:12px;
+
+    color:#cfd8dc;
+
+    max-width:520px;
+
+    line-height:1.7;
+
+}
+
+
+/* ===========================
+   SONG LIST
+=========================== */
+
+.songList{
+
+    flex:1;
+
+    overflow-y:auto;
+
+  padding-bottom:120px;
+
+}
+.songList::after{
+
+    content:"";
+
+    display:block;
+
+    height:120px;
+
+}
+
+
+.songList::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.songList::-webkit-scrollbar-thumb{
+
+    background:#48CAE4;
+
+    border-radius:20px;
+
+}
+
+.songList::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+
+/* ===========================
+   ITEM
+=========================== */
+
+.songItem{
+
+    display:grid;
+
+    grid-template-columns:
+
+    40px
+
+    65px
+
+    1fr
+
+    70px;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:14px 18px;
+
+    margin-bottom:12px;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+
+.songItem:hover{
+
+    background:
+
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    transform:translateX(8px);
+
+}
+
+
+.songNumber{
+
+    color:#48CAE4;
+
+    font-size:17px;
+
+}
+
+
+.songCover{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:14px;
+
+    object-fit:cover;
+
+}
+
+
+.songDetail h3{
+
+    font-size:18px;
+
+}
+
+
+.songDetail p{
+
+    color:#bfc6d1;
+
+    margin-top:4px;
+
+    font-size:14px;
+
+}
+
+
+.songDuration{
+
+    text-align:right;
+
+    color:#d8d8d8;
+
+}
+
+
+/* ===========================
+   PLAYER PAGE
+=========================== */
+
+.playerPage{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+
+    radial-gradient(
+
+    circle,
+
+    #1C2541,
+
+    #0B132B
+
+    );
+
+}
+
+
+/* ===========================
+   BACK BUTTON
+=========================== */
+
+#backBtn{
+
+    position:absolute;
+
+    left:30px;
+
+    top:30px;
+
+    border:none;
+
+    color:white;
+
+    background:none;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+}
+
+
+#backBtn i{
+
+    margin-right:8px;
+
+}
+
+
+/* ===========================
+   PLAYER
+=========================== */
+
+.playerContent{
+
+    width:430px;
+
+    text-align:center;
+
+}
+
+
+.playerCoverBox{
+
+    width:320px;
+
+    height:320px;
+
+    margin:auto;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:
+
+    0 0 70px
+
+    rgba(72,202,228,.25);
+
+}
+
+
+.playerCoverBox img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+border-radius:50%;
+
+animation:spin 10s linear infinite;
+
+animation-play-state:paused;
+
+}
+@keyframes spin{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+
+#playerTitle{
+
+    margin-top:28px;
+
+    font-size:30px;
+
+}
+
+
+#playerArtist{
+
+    margin-top:10px;
+
+    color:#d0d6dd;
+
+}
+
+
+/* ===========================
+   PROGRESS
+=========================== */
+
+.progressArea{
+
+    margin-top:35px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+.progressBar{
+
+    flex:1;
+
+    height:7px;
+
+    background:#32415d;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+}
+
+
+#progress{
+
+    width:0%;
+
+    height:100%;
+
+    background:#48CAE4;
+
+    border-radius:30px;
+
+    transition:.15s;
+
+}
+
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.playerButtons{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:35px;
+
+    margin-top:45px;
+
+}
+
+
+.playerButtons button{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    border:none;
+
+    cursor:pointer;
+
+    font-size:22px;
+
+    transition:.3s;
+
+}
+
+
+#playBtn{
+
+    background:#48CAE4;
+
+    color:#fff;
+
+    width:80px;
+
+    height:80px;
+
+    box-shadow:
+
+    0 0 25px
+
+    rgba(72,202,228,.6);
+
+}
+
+
+#shuffleBtn,
+#repeatBtn,
+#prevBtn,
+#nextBtn{
+
+background:#233554;
+color:white;
+
+}
+
+
+.playerButtons button:hover{
+
+    transform:scale(1.12);
+
+}
+
+
+#shuffleBtn.active,
+#repeatBtn.active{
+
+    background:#48CAE4;
+    color:white;
+
+    box-shadow:0 0 20px rgba(72,202,228,.6);
+
+}
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:900px){
+
+.playlistHeader{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+.playlistCover{
+
+    width:220px;
+
+    height:220px;
+
+}
+
+.playlistInfo h1{
+
+    font-size:35px;
+
+}
+
+.songItem{
+
+grid-template-columns:
+
+30px
+
+55px
+
+1fr
+
+55px;
+
+gap:12px;
+
+}
+
+.songCover{
+
+width:50px;
+
+height:50px;
+
+}
+
+.playerContent{
+
+width:90%;
+
+}
+
+.playerCoverBox{
+
+width:270px;
+
+height:270px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.playlistHeader{
+
+padding:25px;
+
+}
+
+.songList{
+
+padding:15px;
+
+}
+
+.songItem{
+
+padding:12px;
+
+}
+
+.quote{
+
+font-size:14px;
+
+}
+
+#playerTitle{
+
+font-size:24px;
+
+}
+
+.playerButtons{
+
+gap:22px;
+
+}
+
+#playBtn{
+
+width:70px;
+
+height:70px;
+
+}
+
+}
+.miniPlayer{
+
+position:fixed;
+
+left:20px;
+
+right:20px;
+
+bottom:-120px;
+
+height:75px;
+
+background:#17223d;
+
+border-radius:18px;
+
+display:flex;
+
+align-items:center;
+
+padding:10px 18px;
+
+gap:15px;
+
+transition:.5s;
+
+z-index:999;
+
+box-shadow:0 0 25px rgba(0,0,0,.5);
+
+}
+
+.miniPlayer.show{
+
+bottom:20px;
+
+}
+
+.miniPlayer img{
+
+width:55px;
+
+height:55px;
+
+border-radius:12px;
+
+object-fit:cover;
+
+}
+
+.miniInfo{
+
+flex:1;
+
+}
+
+.miniInfo h4{
+
+font-size:15px;
+
+}
+
+.miniInfo p{
+
+font-size:13px;
+
+color:#9fb3d5;
+
+}
+
+#miniPlay{
+
+background:#48CAE4;
+
+color:white;
+
+width:45px;
+
+height:45px;
+
+border:none;
+
+border-radius:50%;
+
+cursor:pointer;
+
+}
+
+/*==============================
+SPLASH SCREEN
+==============================*/
+
+#splashScreen{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100vh;
+
+background:linear-gradient(
+180deg,
+#14213D,
+#0B132B
+);
+
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+z-index:99999;
+
+transition:1s;
+
+}
+
+#splashScreen.hide{
+
+opacity:0;
+visibility:hidden;
+
+}
+
+.logoBox{
+
+text-align:center;
+
+animation:fadeUp 1.5s;
+
+}
+
+.logoCircle{
+
+width:140px;
+height:140px;
+
+margin:auto;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+border-radius:50%;
+
+background:transparent;
+
+box-shadow:
+0 0 40px rgba(72,202,228,.35);
+
+overflow:hidden;
+
+}
+.logo{
+
+width:100%;
+height:100%;
+
+object-fit:contain;
+
+animation:logoFloat 3s ease-in-out infinite;
+
+filter:drop-shadow(0 0 20px rgba(72,202,228,.5));
+
+}
+@keyframes logoFloat{
+
+0%{
+
+transform:translateY(0px) scale(1);
+
+}
+
+50%{
+
+transform:translateY(-8px) scale(1.04);
+
+}
+
+100%{
+
+transform:translateY(0px) scale(1);
+
+}
+
+}
+
+.logoCircle img{
+
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+
+}
+
+.logoBox h1{
+
+margin-top:30px;
+font-size:42px;
+
+}
+
+.logoBox p{
+
+margin-top:10px;
+color:#b8c6d8;
+
+letter-spacing:2px;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+.copyright{
+
+position:absolute;
+
+bottom:25px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+font-size:10px;
+
+color:rgba(255,255,255,.55);
+
+letter-spacing:1px;
+
+}
+/*==============================
+WELCOME PAGE
+==============================*/
+
+.welcomePage{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100vh;
+
+background:
+linear-gradient(
+180deg,
+#14213D,
+#0B132B
+);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+z-index:999;
+
+}
+
+.welcomePage.hide{
+
+display:none;
+
+}
+
+.welcomeContent{
+
+text-align:center;
+max-width:700px;
+padding:30px;
+
+}
+
+.welcomeContent h4{
+
+color:#48CAE4;
+
+letter-spacing:4px;
+
+margin-bottom:15px;
+
+}
+
+.welcomeContent h1{
+
+font-size:55px;
+
+margin-bottom:25px;
+
+}
+
+.welcomeContent{
+
+width:min(90%,520px);
+
+padding:20px;
+
+text-align:center;
+
+}
+#enterPlaylist{
+position:relative;
+
+overflow:hidden;
+
+opacity:0;
+pointer-events:none;
+
+
+padding:16px 45px;
+
+border:none;
+
+border-radius:40px;
+
+background:linear-gradient(
+90deg,
+#48CAE4,
+#5AD7FF
+);
+
+color:white;
+
+font-size:18px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.35s;
+
+box-shadow:
+0 0 18px rgba(72,202,228,.4);
+
+animation:pulseGlow 2.2s infinite;
+
+}
+
+@keyframes pulseGlow{
+
+0%,100%{
+
+box-shadow:
+0 0 18px rgba(72,202,228,.35);
+
+}
+
+50%{
+
+box-shadow:
+0 0 35px rgba(72,202,228,.8);
+
+}
+
+}
+#enterPlaylist::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-120%;
+
+width:60%;
+
+height:100%;
+
+background:linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.55),
+transparent
+);
+
+transform:skewX(-25deg);
+
+animation:shine 3s infinite;
+
+}
+
+@keyframes shine{
+
+100%{
+
+left:180%;
+
+}
+
+}
+#enterPlaylist.show{
+
+opacity:1;
+
+pointer-events:auto;
+
+animation:
+buttonPop .6s ease,
+pulseGlow 2.2s infinite;
+
+
+}
+
+@keyframes buttonPop{
+
+0%{
+
+transform:scale(.7);
+
+opacity:0;
+
+}
+
+70%{
+
+transform:scale(1.08);
+
+}
+
+100%{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+#enterPlaylist:hover{
+
+transform:
+translateY(-4px)
+scale(1.04);
+
+box-shadow:
+0 12px 35px rgba(72,202,228,.45);
+
+}
+
+.icon{
+
+display:inline-block;
+
+margin-right:8px;
+
+animation:headphone 2s infinite;
+
+}
+
+@keyframes headphone{
+
+0%,100%{
+
+transform:rotate(0deg);
+
+}
+
+25%{
+
+transform:rotate(-12deg);
+
+}
+
+75%{
+
+transform:rotate(12deg);
+
+}
+
+}
+
+.fadeText{
+
+letter-spacing:5px;
+color:#79d7ff;
+font-size:18px;
+
+animation:fadeIn 2s;
+
+}
+.welcomeTitle{
+
+font-family:"Playfair Display",serif;
+
+font-size:clamp(40px,6vw,58px);
+font-weight:700;
+
+margin:18px 0;
+
+background:linear-gradient(
+90deg,
+#ffffff,
+#48CAE4,
+#ffffff
+);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+text-shadow:
+0 0 30px rgba(72,202,228,.35);
+
+animation:
+floatTitle 4s ease-in-out infinite;
+
+}
+
+#typingText{
+
+font-size:15px;
+line-height:1.9;
+
+max-width:480px;
+margin:25px auto 35px;
+
+text-align:justify;
+
+color:#d9e7f4;
+
+min-height:95px;
+
+white-space:pre-line;
+
+}
+#typingText::after{
+
+content:"|";
+
+animation:blink .7s infinite;
+
+color:#48CAE4;
+
+}
+
+@keyframes blink{
+
+50%{
+
+opacity:0;
+
+}
+
+}
+
+@keyframes floatTitle{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}

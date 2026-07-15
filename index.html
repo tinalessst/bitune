@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bitune</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splashScreen">
+
+    <div class="logoBox">
+
+        <div class="logoCircle">
+            <img src="img/logo.png" alt="Bitune Logo" class="logo">
+        </div>
+
+   
+
+    </div>
+    <div class="copyright">
+
+© 2026 Bitune • Created by Tina
+</div>
+
+</div>
+    
+<div class="container">
+<section class="welcomePage" id="welcomePage">
+
+<div class="welcomeContent">
+
+
+
+<h1 class="welcomeTitle">
+Bitune
+</h1>
+
+<p id="typingText"></p>
+
+<button id="enterPlaylist">
+
+<span class="icon">🎧</span>
+
+Mulai
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- PLAYLIST PAGE -->
+<!-- ========================= -->
+
+
+<section class="page playlistPage" id="playlistPage">
+
+<header class="playlistHeader">
+
+<div class="coverWrapper">
+
+<img src="img/logo.png" class="playlistCover">
+
+<div class="coverShadow"></div>
+
+</div>
+
+<div class="playlistInfo">
+
+<p class="smallTitle">
+PLAYLIST
+</p>
+
+<h1>
+Echoes of Us
+</h1>
+
+<p class="quote">
+"Semua lagu punya cerita.
+Dan sebagian besar ceritanya adalah kita."
+</p>
+
+</div>
+
+</header>
+
+
+
+<div class="songList" id="songList">
+
+<!-- Lagu 1 -->
+
+<div class="songItem" data-index="0">
+
+<div class="songNumber">
+1
+</div>
+
+<img src="img/dia.jpg" class="songCover">
+
+<div class="songDetail">
+
+<h3>
+Nina
+</h3>
+
+<p>
+Cover by Zidan
+</p>
+
+</div>
+
+<div class="songDuration">
+2:31
+</div>
+
+</div>
+
+
+
+<!-- Lagu 2 -->
+
+<div class="songItem" data-index="1">
+
+<div class="songNumber">
+2
+</div>
+
+<img src="img/fotonya.jpg" class="songCover">
+
+<div class="songDetail">
+
+<h3>
+Merindukanmu
+</h3>
+
+<p>
+Cover by Zidan
+</p>
+
+</div>
+
+<div class="songDuration">
+3:29
+</div>
+
+</div>
+
+
+
+<!-- Lagu 3 -->
+
+<div class="songItem" data-index="2">
+
+<div class="songNumber">
+3
+</div>
+
+<img src="img/dia.jpg" class="songCover">
+
+<div class="songDetail">
+
+<h3>
+Kekasih Bayangan
+</h3>
+
+<p>
+Cover by Zidan
+</p>
+
+</div>
+
+<div class="songDuration">
+1:10
+</div>
+
+</div>
+
+
+
+<!-- Lagu 4 -->
+
+<div class="songItem" data-index="3">
+
+<div class="songNumber">
+4
+</div>
+
+<img src="img/fotonya.jpg" class="songCover">
+
+<div class="songDetail">
+
+<h3>
+Benci Untuk Mencinta
+</h3>
+
+<p>
+Cover by Zidan
+</p>
+
+</div>
+
+<div class="songDuration">
+2:07
+</div>
+
+</div>
+
+
+
+<!-- Lagu 5 -->
+
+<div class="songItem" data-index="4">
+
+<div class="songNumber">
+5
+</div>
+
+<img src="img/dia.jpg" class="songCover">
+
+<div class="songDetail">
+
+<h3>
+Di Ujung Jalan
+</h3>
+
+<p>
+Cover by Zidan
+</p>
+
+</div>
+
+<div class="songDuration">
+2:38
+</div>
+
+</div>
+
+<!-- Lagu 6 -->
+
+<div class="songItem" data-index="5">
+
+<div class="songNumber">
+6
+</div>
+
+<img src="img/fotonya.jpg" class="songCover">
+
+<div class="songDetail">
+
+<h3>
+Halu
+</h3>
+
+<p>
+Cover by Zidan
+</p>
+
+</div>
+
+<div class="songDuration">
+4:00
+</div>
+
+</div>
+</div>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- PLAYER PAGE -->
+<!-- ========================= -->
+
+<section class="page playerPage" id="playerPage">
+
+<button id="backBtn">
+
+<i class="fa-solid fa-chevron-left"></i>
+
+Kembali
+
+</button>
+
+<div class="playerContent">
+
+<div class="playerCoverBox">
+
+<img
+id="playerCover"
+src="img/linyi.jpg">
+
+</div>
+
+<h2 id="playerTitle">
+Langit Senja
+</h2>
+
+<p id="playerArtist">
+Your Voice
+</p>
+
+<div class="progressArea">
+
+<span id="currentTime">0:00</span>
+
+<div class="progressBar" id="progressBar">
+    <div id="progress"></div>
+</div>
+
+<span id="duration">0:00</span>
+
+</div>
+
+<div class="playerButtons">
+
+<button id="shuffleBtn">
+<i class="fa-solid fa-shuffle"></i>
+</button>
+
+<button id="prevBtn">
+<i class="fa-solid fa-backward-step"></i>
+</button>
+
+<button id="playBtn">
+<i class="fa-solid fa-play"></i>
+</button>
+
+<button id="nextBtn">
+<i class="fa-solid fa-forward-step"></i>
+</button>
+
+<button id="repeatBtn">
+<i class="fa-solid fa-repeat"></i>
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+<!-- MINI PLAYER -->
+
+<div id="miniPlayer" class="miniPlayer">
+
+    <img id="miniCover" src="img/linyi.jpg">
+
+    <div class="miniInfo">
+
+        <h4 id="miniTitle">Langit Senja</h4>
+
+        <p id="miniArtist">Your Voice</p>
+
+    </div>
+
+    <button id="miniPlay">
+
+        <i class="fa-solid fa-play"></i>
+
+    </button>
+
+</div>
+
+
+<audio id="audio"></audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>
