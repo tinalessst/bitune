@@ -939,29 +939,33 @@ transform:translateY(0);
 
 .copyright{
 
-position:absolute;
+  position:absolute;
 
-bottom:25px;
+    left:0;
+    right:0;
+    bottom:max(20px, env(safe-area-inset-bottom));
 
-left:50%;
+    text-align:center;
 
-transform:translateX(-50%);
+    font-size:12px;
 
+    color:rgba(255,255,255,.55);
 
-
-font-size:clamp(11px,2vw,13px);
-color:rgba(255,255,255,.55);
-
-letter-spacing:1px;
-z-index:100000;
+    letter-spacing:1px;
 }
 /*==============================
 WELCOME PAGE
 ==============================*/
 
 .welcomePage{
+    position:fixed;
+    inset:0;
 
-position:fixed;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
 
 top:0;
 left:0;
@@ -976,8 +980,7 @@ linear-gradient(
 #0B132B
 );
 
-display:flex;
-justify-content:center;
+
 align-items:center;
 
 z-index:999;
